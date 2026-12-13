@@ -12,7 +12,6 @@ jobs:
         with:
           path: repo_work
 
-
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -41,11 +40,12 @@ jobs:
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/device_P662L.mk
 
-          COMMON_LUNCH_CHOICES := \
-              twrp_P662L-eng
+COMMON_LUNCH_CHOICES := \
+    twrp_P662L-eng
 EOF
-cat << 'EOF' > "$DT_DIR/device_P662L.mk"
+          cat << 'EOF' > "$DT_DIR/device_P662L.mk"
 $(call inherit-product, $(SRC_TARGET_DIR)/product/embedded.mk)
+
 PRODUCT_DEVICE := P662L
 PRODUCT_NAME := twrp_P662L
 PRODUCT_BRAND := Itel

@@ -32,16 +32,16 @@ jobs:
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
           cp -r "$GITHUB_WORKSPACE/twrp_work/device" ~/twrp_src/
 
-      - name: Build vendorbootimage
+            - name: Build vendorbootimage
         run: |
           cd ~/twrp_src
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
-          lunch twrp_itel_P662L-eng
+          lunch twrp_P662L-eng
           mka vendorbootimage
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: twrp-itel-P662L
-          path: ~/twrp_src/out/target/product/itel-P662L/vendor_boot.img
+          path: ~/twrp_src/out/target/product/P662L/vendor_boot.img

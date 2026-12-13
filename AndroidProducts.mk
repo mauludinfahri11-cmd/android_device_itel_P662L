@@ -1,5 +1,0 @@
-PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/device_P662L.mk
-
-COMMON_LUNCH_CHOICES := \
-    twrp_P662L-eng

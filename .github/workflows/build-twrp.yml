@@ -35,6 +35,8 @@ jobs:
       - name: Build vendorbootimage
         run: |
           cd ~/twrp_src
+          ls -la ~/twrp_src/device/itel/P662L
+          cat ~/twrp_src/device/itel/P662L/device_P662L.mk
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch twrp_P662L-eng

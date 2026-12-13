@@ -1,0 +1,23 @@
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_KERNEL_CMDLINE += console=ttyS1,115200n8 buildvariant=user
+
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_VARIANT := generic
+
+BOARD_PREBUILT_KERNEL := device/itel/P662L/prebuilt/kernel
+BOARD_PREBUILT_DTBIMAGE_DIR := device/itel/P662L/prebuilt
+
+# Partisi dinamis & Virtual A/B
+BOARD_USES_METADATA_PARTITION := true
+BOARD_SUPER_PARTITION_GROUPS := main
+BOARD_MAIN_PARTITION_LIST := system system_ext vendor product vendor_dlkm
+AB_OTA_UPDATER := true
+
+# Filesystem & enkripsi
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+BOARD_EROFS_ENABLE_PCLUSTER := true

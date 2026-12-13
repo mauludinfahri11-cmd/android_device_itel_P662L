@@ -7,10 +7,10 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout device tree
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          path: twrp_work/device/itel/P662L
+          path: repo_work
 
       - name: Install build dependencies
         run: |
@@ -20,6 +20,7 @@ jobs:
             lib32ncurses5-dev lib32readline-dev lib32z1-dev libelf-dev liblz4-tool \
             libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush \
             rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
+
       - name: Init & sync minimal TWRP 12.1 manifest
         run: |
           mkdir -p ~/bin
@@ -29,16 +30,23 @@ jobs:
           mkdir -p ~/twrp_src && cd ~/twrp_src
           repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
-          cp -r "$GITHUB_WORKSPACE/twrp_work/device" ~/twrp_src/
+
+      - name: Extract device tree
+        run: |
+          mkdir -p ~/twrp_src
+          tar -xzf "$GITHUB_WORKSPACE/repo_work/device_itel_P662L.tar.gz" -C ~/twrp_src/
+          ls -la ~/twrp_src/device/itel/P662L
+
       - name: Build vendorbootimage
         run: |
           cd ~/twrp_src
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
-          lunch twrp_itel-P662L-eng
+          lunch twrp_P662L-eng
           mka vendorbootimage
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: twrp-itel-P662L
-          path: ~/twrp_src/out/target/product/itel-P662L/vendor_boot.img
+          path: ~/twrp_src/out/target/product/P662L/vendor_boot.img
